@@ -88,7 +88,7 @@ export const STEPS = deepFreeze([
   {
     key: "share",
     title: "Share it",
-    help: "A picture of your booth, a hanging guide, a link, or the booth on your phone.",
+    help: "A picture of your booth to send or post, a hanging guide for set-up day, or a link.",
     controls: ["save-picture", "guide", "share-design", "studio-account"],
     done: () => false,
   },
