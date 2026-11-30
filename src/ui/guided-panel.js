@@ -24,6 +24,7 @@ import { LAYOUTS, LAYOUT_KEYS, PANEL_COLORS, applyWallLayout, currentLayout, lay
 import { evenHang } from "../polish.js";
 import { createHangDialog } from "./hang-dialog.js";
 import { lookGrid } from "./polish-panel.js";
+import { readSession } from "../studio-session.js";
 
 /**
  * Open a tab because of a selection or a new piece — a work clicked, a
@@ -112,7 +113,11 @@ export function createGuidedPanel(ctx) {
     "save-picture": () => btn("save-picture", "Save a picture", "download", "primary wide"),
     guide: () => btn("guide", "Hanging guide", "ruler", "wide"),
     "share-design": () => btn("share-design", "Send a link", "send", "wide"),
-    "studio-account": () => btn("studio-account", "Open it on my phone", "user-round", "wide"),
+    // Signed in only, for now: studio-api gives a studio only to the owner's
+    // addresses, so a stranger who signed in here would land in an account
+    // with nowhere to keep the booth (DEMO_PHASE.md → Rulings, A6). Studio
+    // account stays in Export → Keep your work for anyone who wants it.
+    "studio-account": () => (readSession() ? btn("studio-account", "Open it on my phone", "user-round", "wide") : ""),
   };
 
   /**

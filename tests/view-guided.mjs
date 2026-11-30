@@ -104,6 +104,7 @@ try {
       assert.equal(await step(page), 'share', `${at}: ${why}: the step stays`);
       return file;
     };
+    assert.equal(await page.locator('#inspector-content [data-action="studio-account"]').count(), 0, `${at}: signed out, no Open it on my phone (a stranger gets no studio yet)`);
     for (const offline of [false, true]) {
       const net = offline ? 'offline' : 'online';
       await context.setOffline(offline);
@@ -151,7 +152,9 @@ try {
     ];
     const count = () => page.evaluate(() => ({ art: window.__booth.project.art.length, assets: Object.keys(window.__booth.project.assets).length }));
     const before4 = await count();
-    await page.setInputFiles('#guided-input', pictures);
+    // A file that will not open is left out and named; the rest go on to the dialog.
+    await page.setInputFiles('#guided-input', [...pictures, { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') }]);
+    await page.waitForFunction(() => /Left out broken\.png/.test(document.querySelector('#toast').textContent));
     await page.waitForSelector('#dialog[open] #hang-form');
     assert.equal(await page.locator('#dialog .hang-row').count(), 3, `${at}: one row a picture`);
     for (const [i, w] of ['20', '30', '16'].entries()) await page.fill(`[data-hang="${i}"]`, w);

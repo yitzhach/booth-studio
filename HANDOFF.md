@@ -137,8 +137,8 @@ look at and what to change if it reads wrong.
    Try the three examples on the welcome too. **His decision:** a stranger
    cannot get a studio in production (studio-api makes one only for
    `OWNER_EMAILS`), so step 5's **Open it on my phone** works for him and
-   not for an artist he hands the phone to — open sign-up (server work, his
-   call), or hide that button for the signed out? Beside the build, his
+   not for an artist he hands the phone to. Until he decides on sign-up
+   (server work, his call), the button shows only to someone signed in. Beside the build, his
    alone: the five show directors he knows (B-101), questions in
    `DEMO_PHASE.md` → "The owner's half"; checkpoint 2 (the director's, on
    his laptop) comes with stage B.

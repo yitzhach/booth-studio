@@ -30,14 +30,22 @@ export function createHangDialog(ctx) {
     input.value = "";
     if (!files.length) return;
     if (Object.keys(ctx.p.assets).length + files.length > MAX_ASSETS) return toast(`A booth holds ${MAX_ASSETS} images at most.`, true);
-    try {
-      toast("Reading your pictures…");
-      const assets = [];
-      for (const f of files) assets.push(await readImage(f));
-      ask(assets);
-    } catch (err) {
-      toast(err.message, true);
+    toast("Reading your pictures…");
+    // One picture that will not open (a photo a phone kept in a format this
+    // browser cannot read, a file past 25 MB) no longer stops the rest: the
+    // ones that open are asked for, and the others are named.
+    const assets = [];
+    const skipped = [];
+    for (const f of files) {
+      try {
+        assets.push(await readImage(f));
+      } catch (err) {
+        skipped.push({ name: f.name, why: err.message });
+      }
     }
+    if (!assets.length) return toast(skipped.length === 1 ? `${skipped[0].name}: ${skipped[0].why}` : `None of those pictures would open. ${skipped[0].why}`, true);
+    ask(assets);
+    if (skipped.length) toast(`Left out ${skipped.map((x) => x.name).join(", ")}: ${skipped[0].why}`, true);
   });
 
   /** The dialog: one row a picture, its width typed, its height shown. */

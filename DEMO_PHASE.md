@@ -372,6 +372,11 @@ stays as it is and none of it blocks this phase.
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
 
+- 2026-11-30 · A6: until the owner decides on sign-up, step 5 shows **Open
+  it on my phone** only to someone already signed in. Signed out, an artist
+  would sign in to an account with no studio and nowhere to keep the booth.
+  Studio account stays in Export → Keep your work. Reversible in one line
+  (`src/ui/guided-panel.js`, `studio-account`).
 - 2026-11-30 · A6, after the fact: on a phone that can share files
   (`navigator.canShare`, a coarse pointer), **Save a picture** shows the
   picture with **Save or share**, which opens the phone's share sheet
