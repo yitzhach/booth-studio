@@ -31,7 +31,11 @@ sections are `docs/DIAGNOSING.md`, "Things learned the hard way" is
   production, so Open it on my phone is the owner's alone until he
   decides (HANDOFF.md → Next 1, checkpoint 1). The live site could not
   be reached from that session's sandbox (`*.workers.dev` blocked), so
-  `tools/verify-deploy.mjs` gave no verdict after the merge.
+  `tools/verify-deploy.mjs` gave no verdict after the merge. A last
+  round on tablets and a phone turned sideways (701–1200 px) found
+  notices centred on the window lying across the inspector column; they
+  are now centred on the booth's view (`src/style.css`, end), and
+  `tests/view-demo-artist.mjs` measures it at four sizes.
 - **2026-11-23: the hand-over to the next chat.** No code changed. The
   owner asked for the ideal prompt to start a new chat, with the
   repositories to attach and where the project stands, and whether this

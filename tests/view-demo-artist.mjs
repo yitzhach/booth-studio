@@ -126,6 +126,24 @@ try {
     }
   }
   await context.setOffline(false);
+  // Between a phone and a laptop (a phone turned sideways, every iPad) the
+  // inspector is a column at the right, and a notice centred on the window
+  // sat across it: it goes over the booth's view instead, within it.
+  for (const [width, height] of [[844, 390], [768, 1024], [1024, 768], [1180, 820]]) {
+    await page.setViewportSize({ width, height });
+    const fit = await page.evaluate(() => {
+      const el = document.querySelector('#toast');
+      el.textContent = 'Booth ready: a 10 × 10 fair tent. Every part of it can be changed in the steps.';
+      el.classList.add('show');
+      el.style.transition = 'none';
+      const t = el.getBoundingClientRect();
+      const i = document.querySelector('.inspector').getBoundingClientRect();
+      el.classList.remove('show');
+      el.style.transition = '';
+      return { right: t.right, left: t.left, inspector: i.left };
+    });
+    assert.ok(fit.right <= fit.inspector && fit.left >= 0, `${width}×${height}: the notice (${Math.round(fit.left)}–${Math.round(fit.right)}) clears the inspector at ${Math.round(fit.inspector)}`);
+  }
   assert.deepEqual(errors, [], 'no page errors');
   console.log(`view-demo-artist: clicks from a first visit to a saved picture: ${report.join(' · ')}`);
   console.log('view-demo-artist: the artist demonstration passes');

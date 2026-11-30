@@ -2487,3 +2487,15 @@ body.guided-on .inspector-tabs {display:none;}
 /* Save a picture on a phone (src/actions/export.js offerPicture): the picture, then the share sheet. */
 .picture-preview { display: block; width: 100%; height: auto; border-radius: 6px; margin: 8px 0; }
 .picture-actions { flex-wrap: wrap; }
+
+/* Notices between a phone and a laptop (701–1200 px: a phone turned
+   sideways, every iPad). Centred on the window, a notice sat across the
+   inspector column at the right, over the very step it was talking about.
+   It is centred on the booth's view instead, and no wider than it. The
+   columns are the .workspace grid's at these widths. */
+@media (min-width:701px) and (max-width:950px) {
+  #toast {left:calc((100vw - 290px) / 2);max-width:calc(100vw - 290px - 24px);}
+}
+@media (min-width:951px) and (max-width:1200px) {
+  #toast {left:calc(210px + (100vw - 478px) / 2);max-width:calc(100vw - 478px - 24px);}
+}
