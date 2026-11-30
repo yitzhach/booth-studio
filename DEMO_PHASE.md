@@ -183,7 +183,7 @@ Commit messages in the repository's voice: what changed and why.
   beautiful** — the existing actions, nothing new behind them. Test in
   `tests/view-guided.mjs`: choosing a look marks it as the booth's look
   (`currentLook`); undo restores the one before.
-- [ ] **A6. Share.** Step 5: **Save a picture** (the hero set's front
+- [x] **A6. Share.** Step 5: **Save a picture** (the hero set's front
   shot), **Hanging guide**, **Send a link** (the share link as it is), and
   **Open it on my phone** (Studio account, as it is — the reason to sign
   up). Read `docs/STUDIO-PLATFORM.md` first; if a stranger cannot create an
@@ -371,6 +371,24 @@ stays as it is and none of it blocks this phase.
 
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
+
+- 2026-11-30 · A6: **Save a picture** is the hero set's Front shot alone,
+  16:9, drawn from its own camera so the view on screen does not move, and
+  named `<booth>-rendering.png` (`src/picture.js`) so that a picture sent
+  on still says it is not a photograph. A computer draws it at the hero
+  set's 4096 px; a phone or tablet (a coarse pointer) at 2560 px, because a
+  4096 px drawing buffer and its PNG are what a phone is likeliest to drop;
+  a size the device refuses is tried once more at 2048 px before the artist
+  is told. The other three buttons are the tabs' own, unchanged.
+  `tests/view-guided.mjs` downloads the picture and the hanging guide
+  signed out, online and then with the network off, at 1440 and 390 px.
+- 2026-11-30 · A6: **a stranger cannot get a studio in production today.**
+  studio-api's sign-in (Art-Talk-Back `routes/auth.ts` `signIn`) signs any
+  email in, but makes a studio only for an address in `OWNER_EMAILS`; anyone
+  else is signed in with no studio, so **Open it on my phone** works for the
+  owner and not yet for an artist he hands the phone to. Not built around,
+  as this task asked: it is in checkpoint 1, and opening sign-up is
+  server-side work and the owner's call.
 
 - 2026-11-24 · A5: step 3 is the Lighting tab's own: the same four look
   cards (`lookGrid`, shared since A2, so the mark and its words for a
