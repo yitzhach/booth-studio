@@ -372,6 +372,16 @@ stays as it is and none of it blocks this phase.
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
 
+- 2026-11-30 · A6, after the fact: on a phone that can share files
+  (`navigator.canShare`, a coarse pointer), **Save a picture** shows the
+  picture with **Save or share**, which opens the phone's share sheet
+  (Save Image puts it in the camera roll an artist posts from), **Download
+  the file** and Done. A download on a phone lands in Files or Downloads,
+  which is not where an artist looks. The share sheet needs a tap of its
+  own because the tap on Save a picture is spent while the picture is
+  drawn. A computer still downloads at once. `tests/view-examples.mjs`
+  checks the phone path with the share sheet stubbed; how it feels on a
+  real iPhone is checkpoint 1's.
 - 2026-11-30 · A8: the demonstration is twelve taps (`docs/DEMO.md`):
   My booth, Start this booth, Next, White, Next, Outdoor fair, Next, Add
   my pictures, Hang them, Space them evenly, Next, Save a picture.

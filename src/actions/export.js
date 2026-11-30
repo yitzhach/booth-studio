@@ -18,6 +18,37 @@ import { pictureName, pictureSizes } from "../picture.js";
 
 export function createExportActions(ctx) {
   const { makeAiPack, paintKeepSafe, renderInspector, runHeroSet, safeName, toast } = ctx;
+  /**
+   * The picture Save a picture drew, shown on a phone that can share files:
+   * Save or share opens the phone's share sheet, Download the file saves it
+   * as a computer would, Done closes. A share cancelled is no error; one the
+   * phone refuses falls back to the download.
+   * @param {File} file @param {number} long
+   */
+  function offerPicture(file, long) {
+    const d = /** @type {HTMLDialogElement} */ (document.querySelector("#dialog"));
+    const url = URL.createObjectURL(file);
+    document.querySelector("#dialog-content").innerHTML =
+      `<h2>Your booth</h2><img class="picture-preview" src="${url}" alt="A rendering of the front of the booth"/><p class="muted">A ${long} px rendering of the front of your booth, named ${e(file.name)}.</p><div class="button-row picture-actions"><button type="button" id="picture-done">Done</button><button type="button" id="picture-download">Download the file</button><button type="button" class="primary" id="picture-share">Save or share</button></div>`;
+    const close = () => d.close();
+    d.addEventListener("close", () => setTimeout(() => URL.revokeObjectURL(url), 1000), { once: true });
+    /** @type {HTMLElement} */ (document.querySelector("#picture-done")).onclick = close;
+    /** @type {HTMLElement} */ (document.querySelector("#picture-download")).onclick = () => {
+      download(file, file.name);
+      toast(`Saved ${file.name}.`);
+    };
+    /** @type {HTMLElement} */ (document.querySelector("#picture-share")).onclick = async () => {
+      try {
+        await navigator.share({ files: [file], title: ctx.p.name });
+        close();
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+        download(file, file.name);
+        toast(`This phone would not share it, so ${file.name} was downloaded instead.`);
+      }
+    };
+    d.showModal();
+  }
   return {
     // Report a problem (src/report.js): copied, never sent. Where the
     // clipboard is refused, the report opens in a dialog to copy by hand.
@@ -138,8 +169,18 @@ export function createExportActions(ctx) {
         }
         if (!blob) throw last || new Error("The picture could not be drawn on this device.");
         const name = pictureName(ctx.p.name);
-        download(blob, name);
-        toast(`Saved ${name}: a ${long} px rendering of the front of your booth.`);
+        const file = typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null;
+        // On a phone, a downloaded file lands in Files or Downloads, not the
+        // camera roll the artist will post from. Where the phone can share
+        // files, the picture is shown with a button for the share sheet
+        // (Save Image, Messages, Instagram …). It waits for that tap because
+        // the share sheet needs a tap of its own: the one on Save a picture
+        // was spent while the picture was drawn.
+        if (touch && file && navigator.canShare?.({ files: [file] })) offerPicture(file, long);
+        else {
+          download(blob, name);
+          toast(`Saved ${name}: a ${long} px rendering of the front of your booth.`);
+        }
       } catch (err) {
         toast(err.message, true);
       } finally {
