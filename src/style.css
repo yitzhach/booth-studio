@@ -1347,8 +1347,14 @@ dialog li {
   .scene-label .mobile-stamp {
     display: block;
   }
+  /* On a phone the inspector is a sheet over the lower half, and a notice
+     at the bottom sat on the very controls it was talking about (the guided
+     steps' swatches and looks, for its six seconds). It goes over the booth
+     instead, under the toolbar, where it hides only the view. */
   #toast {
-    bottom: 65px;
+    top: calc(env(safe-area-inset-top, 0px) + 100px);
+    bottom: auto;
+    transform: translate(-50%, -12px);
     font-size: 12px;
   }
   #photo-empty h2 {

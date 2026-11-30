@@ -17,6 +17,21 @@ sections are `docs/DIAGNOSING.md`, "Things learned the hard way" is
 `docs/LESSONS.md`, and the Next items from before 2026-10-19 are
 `docs/OPEN-CHECKS.md`.
 
+- **2026-11-30: stage A of the demo build finished (A6–A8), before the
+  owner took it to a fair.** The owner asked for the tool to keep improving
+  while he was away and unreachable, for use at an art fair that week.
+  A6: step 5's Save a picture is the hero set's Front shot, named
+  `<booth>-rendering.png`, 2560 px on a phone and 4096 px on a computer,
+  with 2048 px as the retry (`src/picture.js`). A7: three example booths
+  built in code with pictures painted on a canvas (`src/examples.js`),
+  on the welcome and in Quick start. A8: `docs/DEMO.md`, the artist's
+  twelve-tap demonstration, walked by `tests/view-demo-artist.mjs` at both
+  widths, online and offline; walking it moved phone notices off the
+  step's controls. Found, not built around: a stranger gets no studio in
+  production, so Open it on my phone is the owner's alone until he
+  decides (HANDOFF.md → Next 1, checkpoint 1). The live site could not
+  be reached from that session's sandbox (`*.workers.dev` blocked), so
+  `tools/verify-deploy.mjs` gave no verdict after the merge.
 - **2026-11-23: the hand-over to the next chat.** No code changed. The
   owner asked for the ideal prompt to start a new chat, with the
   repositories to attach and where the project stands, and whether this

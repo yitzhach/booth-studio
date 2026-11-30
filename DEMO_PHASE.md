@@ -197,7 +197,7 @@ Commit messages in the repository's voice: what changed and why.
   **See an example**. Test `tests/examples.test.js`: each passes
   `validateProject` and hangs eight works or more inside its walls; view:
   an example opens with `public/assets` empty.
-- [ ] **A8. The artist's demonstration is a test.** `docs/DEMO.md` → "An
+- [x] **A8. The artist's demonstration is a test.** `docs/DEMO.md` → "An
   artist, five minutes": the clicks and what to say. `tests/view-demo-artist.mjs`
   walks exactly those clicks at 390 px and at 1440 px, from a first visit
   to a saved picture, in 25 clicks or fewer, signed out, and again with the
@@ -372,6 +372,16 @@ stays as it is and none of it blocks this phase.
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
 
+- 2026-11-30 · A8: the demonstration is twelve taps (`docs/DEMO.md`):
+  My booth, Start this booth, Next, White, Next, Outdoor fair, Next, Add
+  my pictures, Hang them, Space them evenly, Next, Save a picture.
+  `tests/view-demo-artist.mjs` walks exactly those at 390 and 1440 px,
+  signed out, online and with the network cut once the page has loaded
+  (the dev server has no service worker; reopening with no network is
+  `npm run test:offline`'s). Walking it at a phone's width found the
+  notice "… is ready. Five short steps …" sitting on the step's swatches
+  and look cards for its six seconds: on a phone, notices now show over
+  the booth under the toolbar (`src/style.css`), and the suite checks it.
 - 2026-11-30 · A7: the three examples are a painter's 10 × 10 tent (an
   outdoor fair, grey panels, nine paintings), a photographer's 10 × 10
   indoor panel booth (white, ten prints) and a 10 × 20 indoor booth with
