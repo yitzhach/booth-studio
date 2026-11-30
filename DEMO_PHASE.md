@@ -372,6 +372,21 @@ stays as it is and none of it blocks this phase.
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
 
+- 2026-11-30 · B2–B4, their pure halves first: `src/roster.js` (reading
+  the list, guessing its columns, records, a second import that adds only
+  newcomers, `csvCell`), `src/floor-graph.js` and `src/assign.js` landed
+  before B1, with their tests, and nothing in the app calls them yet, so
+  they cannot change what production does. Still to do: B1 (the paired
+  change: `roster`, `who` and `info` in `validHall`), B2's import button and
+  `hallCSV`'s apostrophes (in `src/hall.js`, so with B1), and B5's panel.
+  Ticks wait for those. Two calls made here: booths are side by side when
+  their sides are within **3′**, not the plan's 6″, because the street
+  template's tents stand 2′ apart and no visitor walks between them; and a
+  corner is a booth with a side that has no booth beside it (so a booth on
+  its own is a corner too). `assign` takes the list and the hand-placed
+  booths as arguments (`roster`, `pinned`) rather than reading B1's fields,
+  so it is tested now and B5 passes them in. Between equal scores, the one
+  further down the list is the one left out.
 - 2026-11-30 · A6: until the owner decides on sign-up, step 5 shows **Open
   it on my phone** only to someone already signed in. Signed out, an artist
   would sign in to an account with no studio and nowhere to keep the booth.
