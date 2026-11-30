@@ -2473,3 +2473,7 @@ body.guided-on .inspector-tabs {display:none;}
 .hang-width input {width:90px;font-size:16px;}
 .hang-row output {font-size:12px;}
 .hang-error {color:#ffb4a8;margin:0;}
+
+/* Example booths (src/examples.js): a line of text buttons on the welcome and in Quick start. */
+.examples-row { margin: 12px 0 0; line-height: 1.9; }
+.examples-row .text-button { white-space: nowrap; }

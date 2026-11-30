@@ -190,7 +190,7 @@ Commit messages in the repository's voice: what changed and why.
   account in production today, say so in Rulings and in checkpoint 1
   rather than building around it. Test: the picture downloads and its name
   says it is a rendering; signed out and offline, the first two still work.
-- [ ] **A7. Examples.** `src/examples.js`: three finished booths — a
+- [x] **A7. Examples.** `src/examples.js`: three finished booths — a
   painter's 10 × 10 tent, a photographer's indoor panel booth, a 10 × 20
   with pedestals — whose pictures are drawn in the browser on first open (a
   canvas of colour fields), never files. The welcome and Quick start gain
@@ -372,6 +372,20 @@ stays as it is and none of it blocks this phase.
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
 
+- 2026-11-30 · A7: the three examples are a painter's 10 × 10 tent (an
+  outdoor fair, grey panels, nine paintings), a photographer's 10 × 10
+  indoor panel booth (white, ten prints) and a 10 × 20 indoor booth with
+  three pedestals (tan, twelve works), each built by the artist's own
+  path — Quick start, a layout, a colour, the works hung at their widths
+  (`hangNew`), Make it beautiful — so each is an ordinary booth afterwards
+  (`src/examples.js`). All three are U layouts: a centre wall or wings
+  hid the work from the front shot when tried, and the front shot is what
+  an example is for. Their pictures are colour fields, skies and discs
+  painted on a canvas when one opens (640 px on the long side, JPEG), never
+  files. The welcome on a first visit offers them under the three cards,
+  and opening one there makes the workspace Artist and starts the steps;
+  Quick start offers them under Start this booth. One undo puts back the
+  booth that was there. Titles and media are invented; no real names.
 - 2026-11-30 · A6: **Save a picture** is the hero set's Front shot alone,
   16:9, drawn from its own camera so the view on screen does not move, and
   named `<booth>-rendering.png` (`src/picture.js`) so that a picture sent

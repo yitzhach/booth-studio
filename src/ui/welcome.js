@@ -7,6 +7,7 @@ import { FURNITURE, escapeHTML as e, isArtShow, validateProject } from "../model
 import { FOOTPRINTS, SHOWS, STARTERS, fromTemplate, quickStart } from "../quickstart.js";
 import { ROLES, resolveRole, tabAfterSwitch, writeRole } from "../roles.js";
 import { GUIDED_TAB } from "../guided.js";
+import { EXAMPLES, EXAMPLE_KEYS, buildExample, paintWork } from "../examples.js";
 
 export function createWelcome(ctx) {
   const { applyRole, backup, btn, icon, mutate, readTemplates, refreshIcons, renderInspector, toast } = ctx;
@@ -25,7 +26,7 @@ export function createWelcome(ctx) {
       return `<button type="button" class="role-card${current === k ? " active" : ""}" data-action="role-${k}" aria-pressed="${current === k}">${icon(r.icon)}<strong>${e(r.title)}</strong><span>${e(r.blurb)}</span></button>`;
     };
     document.querySelector("#dialog-content").innerHTML =
-      `<div class="panel-heading"><h2>${first ? "What are you planning?" : "Workspace"}</h2>${btn("welcome-close", "Close", "x", "icon-only")}</div><p class="muted">${first ? "Booth Studio shows the tools for the job." : "Which tabs and tools to show."} Nothing is taken away: More, beside the tabs, shows the rest, and Workspace in the header (Layout → Project on a phone) switches at any time.</p><div class="role-cards">${card("artist")}${card("organizer")}${card("all")}</div>${describeBlock()}`;
+      `<div class="panel-heading"><h2>${first ? "What are you planning?" : "Workspace"}</h2>${btn("welcome-close", "Close", "x", "icon-only")}</div><p class="muted">${first ? "Booth Studio shows the tools for the job." : "Which tabs and tools to show."} Nothing is taken away: More, beside the tabs, shows the rest, and Workspace in the header (Layout → Project on a phone) switches at any time.</p><div class="role-cards">${card("artist")}${card("organizer")}${card("all")}</div>${first ? examplesRow("Or see a finished example:") : ""}${describeBlock()}`;
     ctx.welcomeFirst = first;
     // Esc fires `cancel` at once, while `close` can wait for a frame, so both
     // are heard; the Close button says so itself (welcomeDismissed).
@@ -33,6 +34,9 @@ export function createWelcome(ctx) {
     refreshIcons();
     if (!d.open) d.showModal();
   }
+  /** One tap to a finished example booth (src/examples.js), from the welcome and from Quick start. */
+  const examplesRow = (lead) =>
+    `<p class="examples-row muted">${e(lead)} ${EXAMPLE_KEYS.map((k) => `<button type="button" class="text-button" data-action="example-${k}" title="${e(EXAMPLES[k].blurb)}">${e(EXAMPLES[k].short)}</button>`).join(" · ")}</p>`;
   /**
    * The welcome's other door: say what the booth is, in words, and the studio
    * assistant builds it (Rev 1 part C). Only where the assistant is on — signed
@@ -99,7 +103,7 @@ export function createWelcome(ctx) {
     const templates = readTemplates();
     const starterLabel = (k) => FURNITURE[k].label;
     document.querySelector("#dialog-content").innerHTML =
-      `<div class="panel-heading"><h2>Quick start a booth</h2>${btn("qs-cancel", "Close", "x", "icon-only")}</div><form class="quick-start" id="quick-start" onsubmit="return false"><label class="setting-label">Name<input id="qs-name" maxlength="120" placeholder="e.g. Main Street Art Fair" aria-label="Booth name"/></label>${templates.length ? `<label class="setting-label">Start from<select id="qs-template" aria-label="Start from"><option value="">A new booth, set up below</option>${templates.map((t) => `<option value="${e(t.id)}">My template · ${e(t.label)}</option>`).join("")}</select></label>` : ""}<fieldset id="qs-fresh"><label class="setting-label">What kind of show<select id="qs-show" aria-label="Show type">${Object.entries(SHOWS).map(([k, v]) => `<option value="${k}">${e(v.label)}</option>`).join("")}</select></label><label class="setting-label">Booth size<select id="qs-size" aria-label="Booth size">${Object.entries(FOOTPRINTS).map(([k, v]) => `<option value="${k}">${e(v.label)}</option>`).join("")}</select></label><p class="setting-label">Starter furniture</p><div class="qs-starters">${STARTERS.map((k) => `<label class="check-field"><input type="checkbox" data-starter="${k}" ${k === "table6" || k === "chair" ? "checked" : ""}/>${e(starterLabel(k))}</label>`).join("")}</div></fieldset><label class="check-field"><input type="checkbox" id="qs-backup" ${backupFirst ? "checked" : ""}/>Download a backup of the current booth first</label><p class="muted">Everything here is a starting point: the size, the walls, the furniture and the lighting all stay editable. Your artwork library is not carried over.</p><div class="button-row"><button type="button" data-action="qs-cancel">Cancel</button><button type="button" class="primary" data-action="qs-go">Start this booth</button></div>${templates.length ? `<p class="muted">Remove a saved template: ${templates.map((t) => `<button type="button" class="text-button" data-action="qs-forget-${e(t.id)}">${e(t.label)} ×</button>`).join(" ")}</p>` : ""}</form>`;
+      `<div class="panel-heading"><h2>Quick start a booth</h2>${btn("qs-cancel", "Close", "x", "icon-only")}</div><form class="quick-start" id="quick-start" onsubmit="return false"><label class="setting-label">Name<input id="qs-name" maxlength="120" placeholder="e.g. Main Street Art Fair" aria-label="Booth name"/></label>${templates.length ? `<label class="setting-label">Start from<select id="qs-template" aria-label="Start from"><option value="">A new booth, set up below</option>${templates.map((t) => `<option value="${e(t.id)}">My template · ${e(t.label)}</option>`).join("")}</select></label>` : ""}<fieldset id="qs-fresh"><label class="setting-label">What kind of show<select id="qs-show" aria-label="Show type">${Object.entries(SHOWS).map(([k, v]) => `<option value="${k}">${e(v.label)}</option>`).join("")}</select></label><label class="setting-label">Booth size<select id="qs-size" aria-label="Booth size">${Object.entries(FOOTPRINTS).map(([k, v]) => `<option value="${k}">${e(v.label)}</option>`).join("")}</select></label><p class="setting-label">Starter furniture</p><div class="qs-starters">${STARTERS.map((k) => `<label class="check-field"><input type="checkbox" data-starter="${k}" ${k === "table6" || k === "chair" ? "checked" : ""}/>${e(starterLabel(k))}</label>`).join("")}</div></fieldset><label class="check-field"><input type="checkbox" id="qs-backup" ${backupFirst ? "checked" : ""}/>Download a backup of the current booth first</label><p class="muted">Everything here is a starting point: the size, the walls, the furniture and the lighting all stay editable. Your artwork library is not carried over.</p><div class="button-row"><button type="button" data-action="qs-cancel">Cancel</button><button type="button" class="primary" data-action="qs-go">Start this booth</button></div>${examplesRow("Or see a finished example first:")}${templates.length ? `<p class="muted">Remove a saved template: ${templates.map((t) => `<button type="button" class="text-button" data-action="qs-forget-${e(t.id)}">${e(t.label)} ×</button>`).join(" ")}</p>` : ""}</form>`;
     const sync = () => {
       const fresh = /** @type {HTMLFieldSetElement} */ (document.querySelector("#qs-fresh"));
       if (fresh) fresh.disabled = !!/** @type {HTMLSelectElement} */ (document.querySelector("#qs-template"))?.value;
@@ -143,5 +147,49 @@ export function createWelcome(ctx) {
     ctx.scene?.setView("perspective");
     toast(guided ? `${ctx.p.name} is ready. Five short steps to a picture of it.` : `${ctx.p.name} is ready. Upload artwork to start hanging.`);
   }
-  return { openWelcome, describeToAssistant, welcomeDismissed, chooseRole, openQuickStart, runQuickStart };
+  /**
+   * Open an example booth (src/examples.js) in place of the one on screen, as
+   * Quick start's booth would be: one undo puts the last one back, and in the
+   * Artist workspace the guided steps follow, every step but Share ticked.
+   * From the welcome it is an artist's first visit: the workspace becomes
+   * Artist, and the booth on screen is the app's own, so nothing is backed up.
+   */
+  function openExample(key) {
+    const d = /** @type {HTMLDialogElement} */ (document.querySelector("#dialog"));
+    const fromWelcome = !!ctx.welcomeFirst;
+    const fromQuickStart = !!document.querySelector("#dialog[open] #quick-start");
+    let next;
+    try {
+      next = buildExample(key, paintWork);
+      if (!next) return;
+      validateProject(next);
+    } catch {
+      toast("That example could not be drawn on this device. Quick start builds a booth of your own.", true);
+      return;
+    }
+    if (fromWelcome) {
+      ctx.welcomeFirst = false;
+      ctx.role = "artist";
+      writeRole(ctx.role);
+      firstVisit = true;
+    } else if (!fromQuickStart) firstVisit = false;
+    if (fromQuickStart && /** @type {HTMLInputElement} */ (document.querySelector("#qs-backup"))?.checked) backup();
+    if (d.open) d.close();
+    let guided = false;
+    mutate(() => {
+      ctx.p = next;
+      ctx.selected = null;
+      ctx.selectedPanel = null;
+      ctx.selectedPedestal = null;
+      guided = !!ctx.actions["guided-from-quick-start"]?.({ firstVisit });
+      if (!guided) ctx.tab = "layout";
+    });
+    if (fromWelcome) applyRole();
+    ctx.scene?.setView("perspective");
+    toast(`${EXAMPLES[key].label}: an example to try things on. Every wall, work and light can be changed; Quick start begins your own.`);
+  }
+  // Reached by the example-* actions (src/actions/app.js) through ctx, so
+  // src/main.js, held to its size, needs no new line for it.
+  ctx.openExample = openExample;
+  return { openWelcome, describeToAssistant, welcomeDismissed, chooseRole, openQuickStart, runQuickStart, openExample };
 }
