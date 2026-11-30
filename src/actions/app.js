@@ -11,6 +11,7 @@ import { blankProject, uid } from "../model.js";
 import { MAX_TEMPLATES, readTemplates, writeTemplates } from "../ui/templates.js";
 import { templateOf } from "../quickstart.js";
 import { LOOKS } from "../polish.js";
+import { EXAMPLE_KEYS } from "../examples.js";
 
 export function createAppActions(ctx) {
   const { applyRole, backup, btn, chooseRole, confirmAction, describeToAssistant, fromSnapshot, keepKit, loadStudio, mutate, openQuickStart, openWelcome, refreshIcons, render, renderInspector, runLook, runPolish, runQuickStart, scheduleSave, setDraft, setDraftPolicy, setMeasuring, setPanTool, setSheet, setShow3d, setTier, setWalking, shortcutHelp, snapshot, toast, welcomeDismissed } = ctx;
@@ -159,6 +160,7 @@ export function createAppActions(ctx) {
     workspace: () => openWelcome(),
     polish: () => runPolish(),
     ...Object.fromEntries(Object.keys(LOOKS).map((k) => [`look-${k}`, () => runLook(k)])),
+    ...Object.fromEntries(EXAMPLE_KEYS.map((k) => [`example-${k}`, () => ctx.openExample(k)])),
     "role-artist": () => chooseRole("artist"),
     "role-organizer": () => chooseRole("organizer"),
     "role-all": () => chooseRole("all"),

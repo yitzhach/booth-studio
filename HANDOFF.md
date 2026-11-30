@@ -128,15 +128,20 @@ Diffusion first, then the show floor, the Video tab, the roadmap's tools,
 the speed levers, Show Hub's limits and Pro gating — are in
 `docs/OPEN-CHECKS.md`, verbatim: none needs a session, and each says what to
 look at and what to change if it reads wrong.
-1. **2026-11-13: the owner's half of the demo build.** Nothing to look at
-   yet. As each stage of `DEMO_PHASE.md` lands, its checkpoint is written
-   here as a short list to try on the live site: checkpoint 1 on his phone
-   (the artist's demonstration), checkpoint 2 on his laptop (the
-   director's), checkpoint 3 once before anyone outside is sent a link (the
-   name and domain, and a yes or no to server work and payments). Beside
-   the build, his alone: the five show directors he knows (B-101) — the
-   questions are in `DEMO_PHASE.md`, "The owner's half" — and a few artists
-   to try the guided booth when checkpoint 1 is ready.
+1. **2026-11-30: checkpoint 1 — the artist's demonstration, on his phone
+   (about ten minutes).** Stage A is built. Open the live site once with a
+   signal, then follow `docs/DEMO.md` → "An artist, five minutes" with
+   five of his own pictures: twelve taps from a first visit to a saved
+   picture. Did any step make him stop and think? Are the six panel
+   colours the ones artists own? Is the saved picture one he would send?
+   Try the three examples on the welcome too. **His decision:** a stranger
+   cannot get a studio in production (studio-api makes one only for
+   `OWNER_EMAILS`), so step 5's **Open it on my phone** works for him and
+   not for an artist he hands the phone to — open sign-up (server work, his
+   call), or hide that button for the signed out? Beside the build, his
+   alone: the five show directors he knows (B-101), questions in
+   `DEMO_PHASE.md` → "The owner's half"; checkpoint 2 (the director's, on
+   his laptop) comes with stage B.
 2. **2026-10-20: the owner's to try, on real devices (no session can).**
    - On an iPad, portrait and landscape: the inspector's tabs scroll
      sideways inside the right-hand panel now, instead of the whole page
@@ -461,6 +466,8 @@ time out on a click at 3× (it passed alone).
 - `docs/DECISIONS.md` — the owner's answers, B-001 onwards, dated, each with
   where it was built.
 - `docs/OPEN-CHECKS.md` — the by-eye checks from the rounds before 2026-10-19.
+- `docs/DEMO.md` — the demonstrations, tap by tap, and what to say; the
+  artist's is walked by `tests/view-demo-artist.mjs`. Change both together.
 - `docs/STUDIO-PLATFORM.md` — sign-in and sync through studio-api: where each
   part lives, the rules that bite, and the two-device test.
 - `docs/DIAGNOSING.md` — "the texture isn't showing" and "the video won't

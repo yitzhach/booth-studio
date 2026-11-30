@@ -183,21 +183,21 @@ Commit messages in the repository's voice: what changed and why.
   beautiful** — the existing actions, nothing new behind them. Test in
   `tests/view-guided.mjs`: choosing a look marks it as the booth's look
   (`currentLook`); undo restores the one before.
-- [ ] **A6. Share.** Step 5: **Save a picture** (the hero set's front
+- [x] **A6. Share.** Step 5: **Save a picture** (the hero set's front
   shot), **Hanging guide**, **Send a link** (the share link as it is), and
   **Open it on my phone** (Studio account, as it is — the reason to sign
   up). Read `docs/STUDIO-PLATFORM.md` first; if a stranger cannot create an
   account in production today, say so in Rulings and in checkpoint 1
   rather than building around it. Test: the picture downloads and its name
   says it is a rendering; signed out and offline, the first two still work.
-- [ ] **A7. Examples.** `src/examples.js`: three finished booths — a
+- [x] **A7. Examples.** `src/examples.js`: three finished booths — a
   painter's 10 × 10 tent, a photographer's indoor panel booth, a 10 × 20
   with pedestals — whose pictures are drawn in the browser on first open (a
   canvas of colour fields), never files. The welcome and Quick start gain
   **See an example**. Test `tests/examples.test.js`: each passes
   `validateProject` and hangs eight works or more inside its walls; view:
   an example opens with `public/assets` empty.
-- [ ] **A8. The artist's demonstration is a test.** `docs/DEMO.md` → "An
+- [x] **A8. The artist's demonstration is a test.** `docs/DEMO.md` → "An
   artist, five minutes": the clicks and what to say. `tests/view-demo-artist.mjs`
   walks exactly those clicks at 390 px and at 1440 px, from a first visit
   to a saved picture, in 25 clicks or fewer, signed out, and again with the
@@ -371,6 +371,48 @@ stays as it is and none of it blocks this phase.
 
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
+
+- 2026-11-30 · A8: the demonstration is twelve taps (`docs/DEMO.md`):
+  My booth, Start this booth, Next, White, Next, Outdoor fair, Next, Add
+  my pictures, Hang them, Space them evenly, Next, Save a picture.
+  `tests/view-demo-artist.mjs` walks exactly those at 390 and 1440 px,
+  signed out, online and with the network cut once the page has loaded
+  (the dev server has no service worker; reopening with no network is
+  `npm run test:offline`'s). Walking it at a phone's width found the
+  notice "… is ready. Five short steps …" sitting on the step's swatches
+  and look cards for its six seconds: on a phone, notices now show over
+  the booth under the toolbar (`src/style.css`), and the suite checks it.
+- 2026-11-30 · A7: the three examples are a painter's 10 × 10 tent (an
+  outdoor fair, grey panels, nine paintings), a photographer's 10 × 10
+  indoor panel booth (white, ten prints) and a 10 × 20 indoor booth with
+  three pedestals (tan, twelve works), each built by the artist's own
+  path — Quick start, a layout, a colour, the works hung at their widths
+  (`hangNew`), Make it beautiful — so each is an ordinary booth afterwards
+  (`src/examples.js`). All three are U layouts: a centre wall or wings
+  hid the work from the front shot when tried, and the front shot is what
+  an example is for. Their pictures are colour fields, skies and discs
+  painted on a canvas when one opens (640 px on the long side, JPEG), never
+  files. The welcome on a first visit offers them under the three cards,
+  and opening one there makes the workspace Artist and starts the steps;
+  Quick start offers them under Start this booth. One undo puts back the
+  booth that was there. Titles and media are invented; no real names.
+- 2026-11-30 · A6: **Save a picture** is the hero set's Front shot alone,
+  16:9, drawn from its own camera so the view on screen does not move, and
+  named `<booth>-rendering.png` (`src/picture.js`) so that a picture sent
+  on still says it is not a photograph. A computer draws it at the hero
+  set's 4096 px; a phone or tablet (a coarse pointer) at 2560 px, because a
+  4096 px drawing buffer and its PNG are what a phone is likeliest to drop;
+  a size the device refuses is tried once more at 2048 px before the artist
+  is told. The other three buttons are the tabs' own, unchanged.
+  `tests/view-guided.mjs` downloads the picture and the hanging guide
+  signed out, online and then with the network off, at 1440 and 390 px.
+- 2026-11-30 · A6: **a stranger cannot get a studio in production today.**
+  studio-api's sign-in (Art-Talk-Back `routes/auth.ts` `signIn`) signs any
+  email in, but makes a studio only for an address in `OWNER_EMAILS`; anyone
+  else is signed in with no studio, so **Open it on my phone** works for the
+  owner and not yet for an artist he hands the phone to. Not built around,
+  as this task asked: it is in checkpoint 1, and opening sign-up is
+  server-side work and the owner's call.
 
 - 2026-11-24 · A5: step 3 is the Lighting tab's own: the same four look
   cards (`lookGrid`, shared since A2, so the mark and its words for a

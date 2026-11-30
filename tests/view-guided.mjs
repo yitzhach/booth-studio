@@ -94,6 +94,31 @@ try {
       }
     }
     assert.equal(await page.evaluate(() => localStorage.getItem('booth.guided')), 'share');
+    // --- Step 5 (A6): Save a picture is the hero set's Front shot, named as a
+    // rendering; signed out and with the network gone, it and the hanging
+    // guide still download, and the step stays on screen.
+    const saveOne = async (action, why) => {
+      const b = page.locator(`#inspector-content [data-action="${action}"]`);
+      await b.scrollIntoViewIfNeeded();
+      const [file] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), b.click()]);
+      assert.equal(await step(page), 'share', `${at}: ${why}: the step stays`);
+      return file;
+    };
+    for (const offline of [false, true]) {
+      const net = offline ? 'offline' : 'online';
+      await context.setOffline(offline);
+      assert.equal(await page.evaluate(() => !!localStorage.getItem('booth.studio')), false, 'signed out');
+      const pic = await saveOne('save-picture', `${net} picture`);
+      assert.match(pic.suggestedFilename(), /-rendering\.png$/, `${at}, ${net}: the picture's name says it is a rendering`);
+      const bytes = await pic.createReadStream().then(async (r) => { const parts = []; for await (const c of r) parts.push(c); return Buffer.concat(parts); });
+      assert.equal(bytes.subarray(1, 4).toString(), 'PNG', `${at}, ${net}: a PNG`);
+      const w = bytes.readUInt32BE(16), h = bytes.readUInt32BE(20);
+      assert.ok(Math.abs(w / h - 16 / 9) < 0.01, `${at}, ${net}: widescreen, as the hero set's (${w} × ${h})`);
+      assert.ok(w >= 2048, `${at}, ${net}: ${w} px wide`);
+      const guide = await saveOne('guide', `${net} guide`);
+      assert.match(guide.suggestedFilename(), /-hanging-guide\.html$/, `${at}, ${net}: the hanging guide`);
+    }
+    await context.setOffline(false);
     await page.click('#inspector-content [data-action="guided-back"]');
     assert.equal(await step(page), 'hang', `${at}: Back returns a step`);
     // The tabs' upload (#art-input), reached from the steps, files the pictures and keeps the step on screen.

@@ -1347,8 +1347,14 @@ dialog li {
   .scene-label .mobile-stamp {
     display: block;
   }
+  /* On a phone the inspector is a sheet over the lower half, and a notice
+     at the bottom sat on the very controls it was talking about (the guided
+     steps' swatches and looks, for its six seconds). It goes over the booth
+     instead, under the toolbar, where it hides only the view. */
   #toast {
-    bottom: 65px;
+    top: calc(env(safe-area-inset-top, 0px) + 100px);
+    bottom: auto;
+    transform: translate(-50%, -12px);
     font-size: 12px;
   }
   #photo-empty h2 {
@@ -2473,3 +2479,7 @@ body.guided-on .inspector-tabs {display:none;}
 .hang-width input {width:90px;font-size:16px;}
 .hang-row output {font-size:12px;}
 .hang-error {color:#ffb4a8;margin:0;}
+
+/* Example booths (src/examples.js): a line of text buttons on the welcome and in Quick start. */
+.examples-row { margin: 12px 0 0; line-height: 1.9; }
+.examples-row .text-button { white-space: nowrap; }

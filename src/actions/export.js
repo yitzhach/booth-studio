@@ -13,6 +13,8 @@ import { provider as aiProvider, render as aiRender } from "../ai-render.js";
 import { hangingGuide } from "../guide.js";
 import { showPack } from "../showpack.js";
 import { recentErrors, reportText } from "../report.js";
+import { heroShots } from "../polish.js";
+import { pictureName, pictureSizes } from "../picture.js";
 
 export function createExportActions(ctx) {
   const { makeAiPack, paintKeepSafe, renderInspector, runHeroSet, safeName, toast } = ctx;
@@ -95,6 +97,49 @@ export function createExportActions(ctx) {
           );
         download(blob, safeName() + "-" + ctx.p.mode + ".png");
         toast(`${long} px PNG exported.`);
+      } catch (err) {
+        toast(err.message, true);
+      } finally {
+        ctx.busy = false;
+        renderInspector();
+      }
+    },
+    // The guided share step's Save a picture (DEMO_PHASE.md, A6): the hero
+    // set's Front shot, one PNG, named as a rendering (src/picture.js). A
+    // phone draws it smaller than a computer, and a size the device refuses
+    // is tried once more at 2048 px before the artist is told.
+    "save-picture": async () => {
+      if (ctx.busy || ctx.busyVideo) return toast("Another export is still running: try again in a moment.");
+      if (!ctx.scene || ctx.p.mode !== "3d") return toast("3D is not available, so there is no booth to picture. The hanging guide still works.", true);
+      ctx.busy = true;
+      const b = /** @type {HTMLButtonElement | null} */ (document.querySelector('[data-action="save-picture"]'));
+      if (b) {
+        b.disabled = true;
+        b.textContent = "Drawing your picture…";
+      }
+      try {
+        const host = document.querySelector("#scene");
+        const aspect = host?.clientWidth && host?.clientHeight ? host.clientWidth / host.clientHeight : 16 / 9;
+        const front = heroShots(ctx.p, { aspect })[0].pose;
+        const touch = !!globalThis.matchMedia?.("(pointer: coarse)").matches;
+        const sizes = pictureSizes({ touch, max: ctx.scene.renderer?.capabilities?.maxTextureSize || 0 });
+        /** @type {Blob | null} */
+        let blob = null;
+        let long = 0;
+        let last = null;
+        for (const n of sizes) {
+          try {
+            blob = await ctx.scene.export(n, { frame: "desktop", pose: front });
+            long = n;
+            if (blob) break;
+          } catch (err) {
+            last = err;
+          }
+        }
+        if (!blob) throw last || new Error("The picture could not be drawn on this device.");
+        const name = pictureName(ctx.p.name);
+        download(blob, name);
+        toast(`Saved ${name}: a ${long} px rendering of the front of your booth.`);
       } catch (err) {
         toast(err.message, true);
       } finally {

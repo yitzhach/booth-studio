@@ -109,7 +109,7 @@ export function createGuidedPanel(ctx) {
       const n = hungWorks(p).length;
       return `<p class="muted guided-count">${n ? `${n} work${n === 1 ? "" : "s"} on the walls.` : "Nothing on the walls yet."}</p>`;
     },
-    "save-picture": () => btn("export-image", "Save a picture", "download", "wide"),
+    "save-picture": () => btn("save-picture", "Save a picture", "download", "primary wide"),
     guide: () => btn("guide", "Hanging guide", "ruler", "wide"),
     "share-design": () => btn("share-design", "Send a link", "send", "wide"),
     "studio-account": () => btn("studio-account", "Open it on my phone", "user-round", "wide"),
