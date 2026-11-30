@@ -2483,3 +2483,7 @@ body.guided-on .inspector-tabs {display:none;}
 /* Example booths (src/examples.js): a line of text buttons on the welcome and in Quick start. */
 .examples-row { margin: 12px 0 0; line-height: 1.9; }
 .examples-row .text-button { white-space: nowrap; }
+
+/* Save a picture on a phone (src/actions/export.js offerPicture): the picture, then the share sheet. */
+.picture-preview { display: block; width: 100%; height: auto; border-radius: 6px; margin: 8px 0; }
+.picture-actions { flex-wrap: wrap; }

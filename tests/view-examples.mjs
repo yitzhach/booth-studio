@@ -110,6 +110,35 @@ try {
     assert.deepEqual(errors, [], `${at}: no page errors`);
     console.log(`view-examples: ${at} ok (${refused} requests under /assets refused)`);
   }
+  // --- On a phone that can share files, Save a picture shows the picture and
+  // hands it to the share sheet on a tap of its own (src/actions/export.js).
+  const phone = await context.newPage();
+  phone.on('pageerror', (e) => errors.push(e.stack || e.message));
+  await phone.setViewportSize({ width: 390, height: 844 });
+  await phone.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (q) => (q === '(pointer: coarse)' ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : real(q));
+    window.__shared = [];
+    navigator.canShare = (data) => !!data?.files?.length;
+    navigator.share = async (data) => void window.__shared.push(...data.files.map((f) => `${f.name} ${f.type} ${f.size}`));
+    localStorage.setItem('booth.guided', 'share');
+  });
+  await phone.goto(APP);
+  await phone.waitForFunction(() => !!window.__booth?.scene);
+  await phone.waitForSelector('#inspector-content .guided[data-step="share"]');
+  let downloads = 0;
+  phone.on('download', () => downloads++);
+  await phone.locator('#inspector-content [data-action="save-picture"]').click();
+  await phone.waitForSelector('#dialog[open] .picture-preview', { timeout: 90000 });
+  assert.ok(await phone.evaluate(() => document.querySelector('.picture-preview').naturalWidth >= 2048), 'phone: the picture is shown');
+  await phone.click('#picture-share');
+  await phone.waitForFunction(() => window.__shared.length === 1);
+  const shared = await phone.evaluate(() => window.__shared[0]);
+  assert.match(shared, /-rendering\.png image\/png \d+/, `phone: the PNG goes to the share sheet (${shared})`);
+  assert.equal(await phone.locator('#dialog[open]').count(), 0, 'phone: shared, the picture closes');
+  assert.equal(downloads, 0, 'phone: nothing downloaded behind the share sheet');
+  await phone.close();
+  assert.deepEqual(errors, [], 'no page errors on the phone');
   console.log('view-examples: the example booths pass');
 } finally {
   await browser.close();
