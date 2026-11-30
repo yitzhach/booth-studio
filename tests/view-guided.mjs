@@ -104,6 +104,7 @@ try {
       assert.equal(await step(page), 'share', `${at}: ${why}: the step stays`);
       return file;
     };
+    assert.equal(await page.locator('#inspector-content [data-action="studio-account"]').count(), 0, `${at}: signed out, no Open it on my phone (a stranger gets no studio yet)`);
     for (const offline of [false, true]) {
       const net = offline ? 'offline' : 'online';
       await context.setOffline(offline);
