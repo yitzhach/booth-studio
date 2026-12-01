@@ -11,8 +11,10 @@
 // Pure. `parseCSV` reads what spreadsheets write: quoted fields holding
 // commas, quotes and line breaks, a byte-order mark, CRLF or LF.
 
-/** The most records one show's list may hold, as the floor's booths. */
-export const MAX_ROSTER = 1200;
+// The list's limit is the plan's (src/hall.js validates it there, where the
+// platform runs it too), so the two can never disagree.
+import { MAX_ROSTER, csvCell } from "./hall.js";
+export { MAX_ROSTER, csvCell };
 /** The longest name kept, as a booth's exhibitor name in src/hall.js. */
 export const MAX_NAME = 120;
 
@@ -116,6 +118,7 @@ export function rosterFromRows(rows, cols) {
   const records = [];
   const skipped = [];
   const seen = new Set();
+  const ids = new Set();
   const cell = (r, i) => (i >= 0 ? r[i] ?? "" : "");
   rows.forEach((r, i) => {
     const line = i + 2;
@@ -125,7 +128,13 @@ export function rosterFromRows(rows, cols) {
     if (seen.has(key)) return skipped.push({ line, why: `${name} is already on the list` });
     if (records.length >= MAX_ROSTER) return skipped.push({ line, why: `the list holds ${MAX_ROSTER} at most` });
     seen.add(key);
-    const rec = /** @type {any} */ ({ id: "r-" + hash(key), name });
+    // The id is the name's hash, so the same list imported twice finds the
+    // same people; two names whose hashes meet get a suffix, because the
+    // plan refuses a list with one id twice (src/hall.js validHall).
+    let id = "r-" + hash(key);
+    for (let k = 2; ids.has(id); k++) id = `r-${hash(key)}-${k}`;
+    ids.add(id);
+    const rec = /** @type {any} */ ({ id, name });
     const medium = clean(cell(r, cols.medium), 60);
     if (medium) rec.medium = medium;
     const score = Number(String(cell(r, cols.score)).replace(/[^0-9.-]/g, ""));
@@ -153,17 +162,11 @@ function hash(text) {
  */
 export function mergeRoster(current, incoming) {
   const have = new Set((current || []).map((r) => keyOf(r.name)));
-  const added = incoming.filter((r) => !have.has(keyOf(r.name)));
+  // Someone renamed by hand keeps the id their first import gave them, so a
+  // second import of the old sheet would bring the old name back under the
+  // same id: a newcomer whose id is taken is someone already on the list.
+  const ids = new Set((current || []).map((r) => r.id));
+  const added = incoming.filter((r) => !have.has(keyOf(r.name)) && !ids.has(r.id));
   return { roster: [...(current || []), ...added].slice(0, MAX_ROSTER), added: added.length };
 }
 
-/**
- * A cell for a CSV a spreadsheet will open: quoted when it must be, and
- * with a leading apostrophe when it begins with "=", "+", "-" or "@", so a name is
- * never run as a formula.
- */
-export function csvCell(v) {
-  let s = String(v ?? "");
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-  return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
