@@ -389,6 +389,17 @@ costs if wrong. Newest first.
   studio-api accepts the fields before the app can write them, then this
   app, back to back. B2–B4 keep their boxes open, as the 2026-11-30 ruling
   says, until the import button and B5's panel use them.
+- 2026-12-01 · B1: the plan refuses a list with one id twice and a `who`
+  naming nobody, as the task asks, so a project holding either will not
+  open. Every writer keeps both true instead: `rosterFromRows` suffixes an
+  id whose name hash meets another's (FNV-1a, 32 bits), `mergeRoster`
+  takes no newcomer whose id is already on the list (someone renamed by
+  hand), and the assistant's `set_exhibitor` drops `who` when it changes
+  or clears the name. **B5 must too:** taking someone off the list clears
+  every `who` naming them, and editing a booth's exhibitor by hand lets
+  go of `who` unless the name is unchanged. If that ever proves too
+  brittle, loosen `validHall` to ignore a dangling `who` — a widened rule,
+  which schema 1 allows.
 - 2026-11-30 · B2–B4, their pure halves first: `src/roster.js` (reading
   the list, guessing its columns, records, a second import that adds only
   newcomers, `csvCell`), `src/floor-graph.js` and `src/assign.js` landed

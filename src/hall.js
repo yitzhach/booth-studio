@@ -29,7 +29,7 @@ export const HALL_LIMITS = {
 export const MAX_HALL_BOOTHS = 1200;
 /** The accepted list's most exhibitors: one for every booth a floor can hold. */
 export const MAX_ROSTER = 1200;
-/** The most load-in windows a show's details hold (src/loadin.js gives each placed booth one). */
+/** The most load-in windows a show's details hold (DEMO_PHASE.md B6 gives each placed booth one). */
 export const MAX_LOAD_IN = 24;
 
 /** A new plan: two back-to-back rows of eight 10 × 10s on 10′ aisles. */
@@ -165,15 +165,22 @@ export function hallTotals(h) {
 }
 
 /** The exhibitor list, as CSV: one line per booth, quoted where it has to be. */
+/**
+ * A cell for a CSV a spreadsheet will open: quoted when it must be (a
+ * comma, a quote, a line break, or the semicolon a European spreadsheet
+ * separates with), and with a leading apostrophe when it begins with "=",
+ * "+", "-", "@", a tab or a return, so a name is never run as a formula.
+ * The one rule for every CSV the app writes: the hall's here, the accepted
+ * list's through src/roster.js, which re-exports it.
+ */
+export function csvCell(v) {
+  let s = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
 export function hallCSV(h) {
-  // A cell a spreadsheet would run as a formula (=, +, -, @, a tab or a
-  // return first) gets a leading apostrophe, so an exhibitor's name is only
-  // ever text: the rule src/roster.js's csvCell keeps for the list's export.
-  const q = (v) => {
-    let s = String(v ?? "");
-    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
+  const q = csvCell;
   const lines = [["Booth", "Row", "Size (ft)", "Status", "Exhibitor", "Price", "Note"].join(",")];
   for (const b of showBooths(h)) {
     const rec = boothOf(h, b.number);

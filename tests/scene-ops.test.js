@@ -474,3 +474,22 @@ test("the lighting by hand: described as the Lighting tab shows it, set as its s
   assert.throws(() => applyOps(dark, [{ op: "set_lighting", power: 100 }], images), /no spotlights\. make_beautiful adds them, aimed at the work hanging on its walls/);
   assert.equal(applyOps(dark, [{ op: "set_lighting", ambient: 2 }], images).lines[0], "Light it: ambient 2");
 });
+
+test("set_exhibitor lets go of a booth's place on the accepted list when the name changes, not otherwise", () => {
+  const { scene, images } = synced();
+  const { scene: s1 } = applyOps(scene, [
+    { op: "start_floor", venue: "indoor", width: 1440, depth: 960 },
+    { op: "add_booths", count: 4, perRow: 4, x: 120, y: 120 },
+  ], images);
+  s1.hall.roster = [{ id: "r-ash", name: "Ash Rowan" }];
+  s1.hall.booths[101] = { name: "Ash Rowan", who: "r-ash" };
+  s1.hall.booths[102] = { name: "Ash Rowan", who: "r-ash" };
+  const { scene: s2 } = applyOps(s1, [
+    { op: "set_exhibitor", number: 101, note: "Needs power" },
+    { op: "set_exhibitor", number: 102, name: "Bea Hale" },
+  ], images);
+  assert.equal(s2.hall.booths[101].who, "r-ash", "a note is not a new exhibitor");
+  assert.equal(s2.hall.booths[102].who, undefined, "a new name is someone else");
+  const { scene: s3 } = applyOps(s2, [{ op: "set_exhibitor", number: 101, name: "" }], images);
+  assert.equal(s3.hall.booths[101].who, undefined, "no exhibitor, no place on the list");
+});

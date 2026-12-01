@@ -12,8 +12,8 @@ what is true now. This file is only how to start the next chat.
   and the artist's demonstration as a test (`tests/view-demo-artist.mjs`).
   Checkpoint 1 — the owner's ten minutes on his phone — is `HANDOFF.md` →
   Next, item 1, and waits on him; work does not.
-- **B1 ships with this chat's last pull request**, as a pair with
-  Art-Talk-Back's branch of the same name (merged first): the accepted
+- **B1 is booth-studio#96, paired with Art-Talk-Back#68** (merged first;
+  if either is still open, finishing them is the first job): the accepted
   list (`roster`), who is placed in a booth (`who`) and the show's details
   (`info`) on the plan, validated in `src/hall.js`, and `hallCSV` never
   writing a formula. B2–B4's pure halves (`src/roster.js`,

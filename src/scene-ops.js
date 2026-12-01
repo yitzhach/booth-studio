@@ -1067,6 +1067,9 @@ function runFloor(p, o, i, refs) {
         if (!has(o, k)) continue;
         if (o[k].trim()) b[k] = o[k].trim();
         else delete b[k];
+        // A booth's `who` (src/hall.js) is the person on the accepted list
+        // its name came from; a new name, or none, is no longer that person.
+        if (k === "name" && b.who !== undefined && b.name !== h.booths[n]?.name) delete b.who;
         said.push(k === "name" ? (o[k].trim() ? quote(o[k].trim()) : "no exhibitor") : o[k].trim() ? `note ${quote(o[k].trim())}` : "no note");
       }
       if (has(o, "status")) {

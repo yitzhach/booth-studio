@@ -141,3 +141,24 @@ test("hallCSV: a cell a spreadsheet would run as a formula is text", () => {
   assert.match(csv, /,'@risk,/);
   assert.match(csv, /,'\+1 chair/);
 });
+
+test("ids: two names whose hashes meet still get two ids, and a second import never brings an id back twice", () => {
+  // FNV-1a gives these two names the same 32-bit hash.
+  const { records } = rosterFromRows([["Exhibitor 259868"], ["Exhibitor 1091384"]], guessColumns(["Name"]));
+  assert.equal(records.length, 2);
+  assert.notEqual(records[0].id, records[1].id);
+  assert.equal(validHall({ ...newHall(), roster: records }), true);
+  // A director renames someone; the old sheet imported again is not a newcomer.
+  const { records: first } = rosterFromRows([["Ash Rowan"], ["Bea Hale"]], guessColumns(["Name"]));
+  const edited = first.map((r) => (r.name === "Ash Rowan" ? { ...r, name: "Ash Rowan-Lee" } : r));
+  const { roster, added } = mergeRoster(edited, first);
+  assert.equal(added, 0);
+  assert.deepEqual(roster.map((r) => r.name), ["Ash Rowan-Lee", "Bea Hale"]);
+  assert.equal(validHall({ ...newHall(), roster }), true);
+});
+
+test("hallCSV quotes a semicolon, as csvCell does, for a spreadsheet that separates with one", () => {
+  const h = newHall();
+  h.booths[101] = { name: "Ash", note: "Needs power; corner" };
+  assert.match(hallCSV(h), /"Needs power; corner"/);
+});
