@@ -211,7 +211,7 @@ panel colours the ones artists own? Is the saved picture one he would send?
 
 ### Stage B — the show director's job
 
-- [ ] **B1. The accepted list, on the floor.** Optional
+- [x] **B1. The accepted list, on the floor.** Optional
   `p.hall.roster` (1,200 at most): `{ id, name, medium?, score?, corner?,
   double?, note? }`, and optional `who` (a roster id) on a booth's record.
   Placing someone writes the booth's `name` too, so every sheet, map and
@@ -372,6 +372,23 @@ stays as it is and none of it blocks this phase.
 Judgement calls made while building: what was decided, why, and what it
 costs if wrong. Newest first.
 
+- 2026-12-01 · B1, and B2's export rule with it (both in `src/hall.js`, so
+  the paired change is paid once). New optional fields, schema 1 forever,
+  so set wide and matched to what `src/roster.js` already makes:
+  `p.hall.roster` (1,200 at most; `MAX_ROSTER` now lives in `hall.js` and
+  `roster.js` re-exports it, one limit): `id` (text, 64 at most, unique),
+  `name` (1–120), `medium` (60), `score` (any finite number — the import
+  keeps whatever a score column holds, so a bound would make a project
+  refuse to open), `corner` and `double` (yes or no), `note` (300). `who`
+  on a booth record must name someone on the list. `p.hall.info`: `dates`
+  (120), `place` (200), `contact` (200), `rules` (4,000) and `loadIn`, up
+  to 24 windows as text ("Fri 2–4 pm", 80 each), as a director writes
+  them. `hallCSV` puts an apostrophe before a cell that begins with `=`,
+  `+`, `-`, `@`, a tab or a return, the rule `csvCell` keeps. Merge order:
+  Art-Talk-Back's copy first (its branch of the same name), so production
+  studio-api accepts the fields before the app can write them, then this
+  app, back to back. B2–B4 keep their boxes open, as the 2026-11-30 ruling
+  says, until the import button and B5's panel use them.
 - 2026-11-30 · B2–B4, their pure halves first: `src/roster.js` (reading
   the list, guessing its columns, records, a second import that adds only
   newcomers, `csvCell`), `src/floor-graph.js` and `src/assign.js` landed

@@ -27,6 +27,10 @@ export const HALL_LIMITS = {
   price: [0, 1000000],
 };
 export const MAX_HALL_BOOTHS = 1200;
+/** The accepted list's most exhibitors: one for every booth a floor can hold. */
+export const MAX_ROSTER = 1200;
+/** The most load-in windows a show's details hold (src/loadin.js gives each placed booth one). */
+export const MAX_LOAD_IN = 24;
 
 /** A new plan: two back-to-back rows of eight 10 × 10s on 10′ aisles. */
 export function newHall() {
@@ -35,6 +39,40 @@ export function newHall() {
 
 /** @param {number} n @param {number[]} range [lowest, highest] */
 const inRange = (n, [lo, hi]) => Number.isFinite(n) && n >= lo && n <= hi;
+
+const text = (v, max) => v === undefined || (typeof v === "string" && v.length <= max);
+const yesNo = (v) => v === undefined || typeof v === "boolean";
+
+/**
+ * The accepted list (DEMO_PHASE.md B1): `{ id, name, medium?, score?,
+ * corner?, double?, note? }` each, ids unique. Optional, so every plan
+ * written before it existed is a plan with no list. The score is the show's
+ * own scale, whatever it is, held only to being a finite number (an import
+ * keeps any number a spreadsheet's score column holds, src/roster.js, and a
+ * bound here would make such a project refuse to open); corner and double
+ * are the exhibitor's requests.
+ */
+function validRoster(list) {
+  if (list === undefined) return true;
+  if (!Array.isArray(list) || list.length > MAX_ROSTER) return false;
+  const ids = new Set();
+  for (const r of list) {
+    if (!r || typeof r !== "object" || typeof r.id !== "string" || !r.id || r.id.length > 64 || ids.has(r.id)) return false;
+    if (typeof r.name !== "string" || !r.name.trim() || r.name.length > 120) return false;
+    if (!text(r.medium, 60) || !text(r.note, 300) || !yesNo(r.corner) || !yesNo(r.double)) return false;
+    if (r.score !== undefined && !Number.isFinite(r.score)) return false;
+    ids.add(r.id);
+  }
+  return true;
+}
+
+/** The show's details for its packets: `{ dates?, place?, contact?, rules?, loadIn? }`, each text, loadIn a list of windows. */
+function validInfo(i) {
+  if (i === undefined) return true;
+  if (!i || typeof i !== "object" || Array.isArray(i)) return false;
+  if (!text(i.dates, 120) || !text(i.place, 200) || !text(i.contact, 200) || !text(i.rules, 4000)) return false;
+  return i.loadIn === undefined || (Array.isArray(i.loadIn) && i.loadIn.length <= MAX_LOAD_IN && i.loadIn.every((w) => typeof w === "string" && w.length <= 80));
+}
 
 /** Whether a stored plan is one this version can open. */
 export function validHall(h) {
@@ -48,6 +86,9 @@ export function validHall(h) {
   if (h.open !== undefined && (!Number.isInteger(h.open) || h.open < 0 || h.open > 99999)) return false;
   if (h.designs !== undefined && (!h.designs || typeof h.designs !== "object" || Array.isArray(h.designs) || Object.keys(h.designs).length > 60 || Object.keys(h.designs).some((k) => !/^\d{1,5}$/.test(k)))) return false;
   if (!h.booths || typeof h.booths !== "object" || Array.isArray(h.booths)) return false;
+  if (!validRoster(h.roster) || !validInfo(h.info)) return false;
+  // `who` on a booth names someone on the accepted list, or the booth is refused.
+  const listed = new Set((h.roster || []).map((r) => r.id));
   const entries = Object.entries(h.booths);
   if (entries.length > MAX_HALL_BOOTHS) return false;
   for (const [number, b] of entries) {
@@ -56,6 +97,7 @@ export function validHall(h) {
     if (b.note !== undefined && (typeof b.note !== "string" || b.note.length > 300)) return false;
     if (b.status !== undefined && !STATUSES[b.status]) return false;
     if (b.price !== undefined && !inRange(b.price, HALL_LIMITS.price)) return false;
+    if (b.who !== undefined && !(typeof b.who === "string" && listed.has(b.who))) return false;
   }
   return validShow(h);
 }
@@ -124,9 +166,13 @@ export function hallTotals(h) {
 
 /** The exhibitor list, as CSV: one line per booth, quoted where it has to be. */
 export function hallCSV(h) {
+  // A cell a spreadsheet would run as a formula (=, +, -, @, a tab or a
+  // return first) gets a leading apostrophe, so an exhibitor's name is only
+  // ever text: the rule src/roster.js's csvCell keeps for the list's export.
   const q = (v) => {
-    const s = String(v ?? "");
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    let s = String(v ?? "");
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const lines = [["Booth", "Row", "Size (ft)", "Status", "Exhibitor", "Price", "Note"].join(",")];
   for (const b of showBooths(h)) {

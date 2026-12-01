@@ -37,8 +37,9 @@ is true has changed.
   secret, payments, new server-side work, deleting anything, or the name
   and domain. Why this order: ROADMAP.md → The order from here.
 - **Starting a new chat:** `docs/CONTINUE.md` — where it stands in a few
-  lines, the repositories to attach, and the prompt to paste. The last
-  chat ended on 2026-11-23 with `DEMO_PHASE.md` not yet started.
+  lines, the repositories to attach, and the prompt to paste. As of
+  2026-12-01 stage A is live and B1 (the accepted list on the plan, a pair
+  with Art-Talk-Back) is merged; B2's import button and B5 are next.
 - **Where it is.** Repository https://github.com/yitzhach/booth-studio;
   production https://booth-studio.bobdylan2000.workers.dev, built and
   deployed by Cloudflare's Git integration from `main` — merging is the

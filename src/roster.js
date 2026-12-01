@@ -12,7 +12,10 @@
 // commas, quotes and line breaks, a byte-order mark, CRLF or LF.
 
 /** The most records one show's list may hold, as the floor's booths. */
-export const MAX_ROSTER = 1200;
+// The list's limit is the plan's (src/hall.js validates it there, where the
+// platform runs it too), so the two can never disagree.
+import { MAX_ROSTER } from "./hall.js";
+export { MAX_ROSTER };
 /** The longest name kept, as a booth's exhibitor name in src/hall.js. */
 export const MAX_NAME = 120;
 

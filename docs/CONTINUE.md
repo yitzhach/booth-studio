@@ -5,24 +5,34 @@ notes (September 2026), long out of date; they are in git history, and
 `docs/ORIGINAL-HANDOFF.md` keeps the original requirements. `HANDOFF.md` is
 what is true now. This file is only how to start the next chat.
 
-## Where it stands (2026-11-23)
+## Where it stands (2026-12-01)
 
-- **Live and quiet.** Production serves `a0062ac` (booth-studio#83, merged
-  2026-11-13): the app unchanged since 2026-11-02, plus the plan below.
-  No session has worked on this repository since.
-- **The engine is built and tested**: measured booths (canopy tents and
-  pro-panel booths), artwork hung to the inch, lighting, stills, film,
-  hanging guides and the show pack; a show floor of up to 1,200 booths
-  walked in 3D; share links; studio sign-in, sync and the assistant;
-  offline and installable. 535 Node tests and 45 view suites, all green.
-- **Nobody but the owner has used it** (B-101). That is the largest risk,
-  and the plan below exists to retire it.
-- **What is next: `DEMO_PHASE.md`**, a product the owner can demonstrate to
-  an artist in five minutes and to a show director in ten. Stage A, the
-  artist's guided booth (tasks A1–A8); stage B, the director's job on the
-  device — the accepted list in, everyone placed by rule, a packet each, a
-  visitor map (B1–B10); stage C, a front page (C1–C4). Not one task is
-  started. Begin at A1.
+- **Stage A is live**: the artist's guided booth (`DEMO_PHASE.md` A1–A8),
+  five steps from a first visit to a saved picture, three example booths,
+  and the artist's demonstration as a test (`tests/view-demo-artist.mjs`).
+  Checkpoint 1 — the owner's ten minutes on his phone — is `HANDOFF.md` →
+  Next, item 1, and waits on him; work does not.
+- **B1 ships with this chat's last pull request**, as a pair with
+  Art-Talk-Back's branch of the same name (merged first): the accepted
+  list (`roster`), who is placed in a booth (`who`) and the show's details
+  (`info`) on the plan, validated in `src/hall.js`, and `hallCSV` never
+  writing a formula. B2–B4's pure halves (`src/roster.js`,
+  `src/floor-graph.js`, `src/assign.js`) are already on `main` with tests,
+  called by nothing yet.
+- **Next: B2's import button and B5, the Exhibitors panel**, which wire
+  those modules to the screen; then B6–B10 and stage C. Start at
+  `DEMO_PHASE.md`'s first unticked task and read its Rulings first.
+- **The owner's call, still open:** only his address is given a studio
+  (Art-Talk-Back D-022), so an artist who signs in cannot sync, and step
+  5's Open it on my phone shows only to someone signed in. Letting artists
+  sign up is new server work: his yes or no, at checkpoint 3 at the latest.
+- **Two chats worked this phase at once** (2026-11-23 to 12-01), and one
+  built A6–A8 while the other's pull requests waited: before starting a
+  task, look for an open pull request or a recent branch on it
+  (`gh api repos/yitzhach/booth-studio/pulls?state=open`), and say in
+  `DEMO_PHASE.md` → Rulings which task you are taking.
+- **Numbers**: 609 Node tests and 48 view suites, all green on `main`;
+  `src/main.js` 1,438 lines (its ceiling), `HANDOFF.md` under 600.
 - **How it is built** (B-102): hands-off. Sessions decide, open, review,
   merge and verify their own pull requests; the owner is asked only at the
   plan's three checkpoints, or first for money, secrets, payments, new
